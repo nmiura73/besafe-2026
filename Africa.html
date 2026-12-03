@@ -349,7 +349,6 @@ function renderSheet(){
     h=`<h2>${esc(c)}</h2><div class="ctx">${k==='all'?'All therapeutic categories':CL[k]}</div>${head(status(c,k),k==='all'?'medicine':k.toLowerCase())}${status(c,k).t==='pool'?(k==='all'?'<p class="src">Source: published in Rusatira et al. (2026), S5 Appendix</p>':'<p class="src new">Source: BESAFE team analysis, not peer reviewed (FAQ 5)</p>'):''}<p class="meta" style="margin-top:4px">${yrs(rows)}</p>`;
     const cats=[...new Set(rows.map(s=>s.cat))].map(x=>[x,status(c,x)]).sort((a,b)=>(b[1].t==='pool')-(a[1].t==='pool')||(b[1].p||0)-(a[1].p||0)||b[1].n-a[1].n);
     h+=`<div class="sec"><h3>By therapeutic category</h3>${cats.map(([x,s])=>s.t==='pool'?barRow(x,s.p,`${f1(s.p)}% (${ci(s.lo,s.hi)}) · ${ks(s.k)}`):fewRow(x,s)).join('')}${cats.some(x=>x[1].t==='pool')?'<p class="src new">Source: BESAFE team analysis, not peer reviewed (FAQ 5)</p>':''}</div>`;
-    h+=`<div class="sec"><h3>Key findings</h3><p class="rtxt">Key findings for ${esc(c)} will be added after review.</p></div>`;
     h+=`<div class="sec links"><a href="#studies" id="goS">See ${ks(n)} for ${esc(c)}, with notes and years →</a></div>`;
   }
   $('sheet').innerHTML=h;
